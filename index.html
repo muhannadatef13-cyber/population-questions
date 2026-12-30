@@ -438,7 +438,7 @@ function renderExam(){
   const last=S.i===n-1;
   app.innerHTML='<div class="top"><div class="top-in">'
     +'<button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
-    +'<h1>'+esc(c.name)+'<span class="sub">سؤال '+(S.i+1)+' من '+n+' · نموذج '+esc(S.info.model)+(S.info.seat?(' · جلوس '+esc(S.info.seat)):'')+'</span></h1>'
+    +'<h1>'+esc(c.name)+'<span class="sub">سؤال '+(S.i+1)+' من '+n+' · نموذج '+esc(S.info.model||'أ')+(S.info.seat?(' · جلوس '+esc(S.info.seat)):'')+'</span></h1>'
     +'<span class="timer" id="timer">—</span>'
     +'<button class="iconbtn" id="map">☰</button></div><div class="pbar"><i style="width:'+pct+'%"></i></div></div>'
     +'<div class="wrap"><div class="qcard">'
@@ -532,7 +532,7 @@ function renderResult(){
       +'<div class="marks"><span>درجتك في السؤال:</span><select data-essay="'+idx+'" id="mk'+idx+'"><option value="">—</option>'+opts+'</select><span class="badge2">من '+q.max+'</span></div></div>';
   }).join('');
   app.innerHTML='<div class="top"><div class="top-in"><button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
-    +'<h1>نتيجتك<span class="sub">'+esc(c.name)+' · نموذج '+esc(S.info.model)+'</span></h1></div></div>'
+    +'<h1>نتيجتك<span class="sub">'+esc(c.name)+' · نموذج '+esc(S.info.model||'أ')+'</span></h1></div></div>'
     +'<div class="wrap">'
     +'<div class="paper" style="margin-top:12px"><div class="frow"><b>الاسم</b><span>'+(esc(S.info.name)||'—')+'</span></div>'
     +'<div class="frow"><b>رقم الجلوس</b><span>'+(esc(S.info.seat)||'—')+'</span></div>'
@@ -542,7 +542,7 @@ function renderResult(){
     +'<div class="score"><div class="num">'+r.score+'</div><div class="of">من '+o.length+' في الأسئلة الموضوعية — '+pct+'%</div><div class="msg">'+msg+'</div></div>'
     +'<div class="chapters"><h3 style="font-size:15px;margin:18px 0 4px">درجتك في كل قسم</h3>'+secRows+'</div>'
     +'<div class="chapters"><h3 style="font-size:15px;margin:20px 0 10px">'+rowsTitle+'</h3>'+rows+'</div>'
-    +'<h3 style="font-size:15px;margin:24px 0 6px">القسم الثالث — مقالي</h3>'
+    +'<h3 style="font-size:15px;margin:24px 0 6px">'+esc((c.sections.find(s=>s.kind==='essay')||{title:'مقالي'}).title)+'</h3>'
     +'<div class="hint" style="text-align:right">اقرا الإجابة النموذجية ونقاط التصحيح، وحدد لنفسك درجة كل سؤال. المجموع هيتحدث تحت.</div>'
     +essaysHtml
     +'<div class="secrow" style="margin-top:14px"><b>مجموعك في المقالي</b><i id="essayTotal">—</i></div>'
